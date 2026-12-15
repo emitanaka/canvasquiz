@@ -198,6 +198,58 @@ quiz_questions <- function(
     httr2::resp_body_json()
 }
 
+#' Reorder the questions and groups in a quiz
+#'
+#' Sets the order in which a quiz shows its questions and question groups. Canvas ignores the
+#' `position` of [create_question()], and adds each new question or group after the others, so use
+#' this to put them in order: for example, a question for the student's working after each question
+#' group.
+#'
+#' List every question and group at the top level of the quiz, but not the questions inside a group:
+#' a question listed here is taken out of its group.
+#'
+#' @param ids The ids of the questions and groups, in the order to show them.
+#' @param type For each id, `"question"` or `"group"`: one value, or one for each id.
+#' @param quiz_id The id of the quiz to reorder.
+#' @inheritParams create_question
+#'
+#' @return The quiz id, invisibly.
+#' @examples
+#' \dontrun{
+#' create_quiz("Arithmetic")
+#' intro <- create_question("Answer every question.", answer_none(), points = 0)
+#' group_id <- create_question_group("Addition")
+#' create_question("What is 2 + 2?", answer_num(4), quiz_group_id = group_id)
+#' working <- create_question("Show your working.", answer_essay(), points = 0)
+#' reorder_quiz(
+#'   c(intro$question_id, group_id, working$question_id),
+#'   type = c("question", "group", "question")
+#' )
+#' }
+#' @export
+reorder_quiz <- function(
+  ids,
+  type = "question",
+  quiz_id = last_quiz_id(),
+  course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
+  url = Sys.getenv("CANVASQUIZ_URL"),
+  token = Sys.getenv("CANVASQUIZ_TOKEN")
+) {
+  cli_abort_if_not(
+    "{.arg type} must be {.val question} or {.val group}." = all(type %in% c("question", "group")),
+    "{.arg type} must have one value, or one for each id." = length(type) %in% c(1L, length(ids))
+  )
+  type <- rep_len(type, length(ids))
+  order <- lapply(seq_along(ids), function(i) list(id = ids[[i]], type = type[[i]]))
+
+  quizzes_url(course_id, url, token) |>
+    httr2::req_url_path_append(paste0(quiz_id, "/reorder")) |>
+    httr2::req_body_json(list(order = order)) |>
+    httr2::req_perform()
+
+  invisible(quiz_id)
+}
+
 #' Delete a quiz question
 #'
 #' @inheritParams quiz_questions

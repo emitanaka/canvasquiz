@@ -235,6 +235,57 @@ list_question_groups <- function(
 }
 
 
+#' Create a question group in a quiz
+#'
+#' A question group holds questions, and Canvas gives each student `n` of them, picked at random, so
+#' different students can get different questions. Add questions to the group with
+#' [create_question()], with `quiz_group_id` set to the id this function returns. To pick the
+#' questions from a question bank instead, use [add_question_from_bank()].
+#'
+#' Canvas adds each new group after the quiz's other questions and groups. Use [reorder_quiz()] to
+#' change the order.
+#'
+#' @param title The name of the group. Students don't see it.
+#' @param n The number of questions each student gets from the group. Defaults to `1`.
+#' @param points The number of points each question picked from the group is worth, whatever its own
+#'   points. Defaults to `1`.
+#' @param quiz_id The id of the quiz to add the group to.
+#' @inheritParams create_question
+#'
+#' @return The id of the new group.
+#' @examples
+#' \dontrun{
+#' create_quiz("Arithmetic")
+#' group_id <- create_question_group("Addition")
+#' create_question("What is 2 + 2?", answer_num(4), quiz_group_id = group_id)
+#' create_question("What is 3 + 5?", answer_num(8), quiz_group_id = group_id)
+#' }
+#' @export
+create_question_group <- function(
+  title = NULL,
+  n = 1L,
+  points = 1L,
+  quiz_id = last_quiz_id(),
+  course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
+  url = Sys.getenv("CANVASQUIZ_URL"),
+  token = Sys.getenv("CANVASQUIZ_TOKEN")
+) {
+  resp <- quizzes_url(course_id, url, token) |>
+    httr2::req_url_path_append(paste0(quiz_id, "/groups")) |>
+    httr2::req_body_json(list(
+      quiz_groups = list(list(
+        name = title,
+        pick_count = n,
+        question_points = points
+      ))
+    )) |>
+    httr2::req_perform() |>
+    httr2::resp_body_json()
+
+  # Canvas returns the new group inside a list called quiz_groups
+  group <- if (is.null(resp$quiz_groups)) resp else resp$quiz_groups[[1]]
+  group$id
+}
 
 
 #' Add questions from a question bank to a quiz
