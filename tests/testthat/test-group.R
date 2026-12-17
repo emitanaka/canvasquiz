@@ -20,6 +20,24 @@ test_that("create_question_group() also reads a group that isn't in a list", {
                                      url = "https://canvas.example", token = "x"), 43L)
 })
 
+test_that("add_question_from_bank() sends the bank, returns the group id and names the ids", {
+  sent <- NULL
+  httr2::local_mocked_responses(function(req) {
+    sent <<- req
+    httr2::response_json(body = list(quiz_groups = list(list(id = 44L))))
+  })
+  expect_message(
+    id <- add_question_from_bank(7, bank_id = 678, title = "From the bank", n = 2L,
+                                 course_id = 1, url = "https://canvas.example", token = "x"),
+    "quiz ID 7 that picks 2 questions from bank ID 678"
+  )
+  expect_equal(id, 44L)
+  expect_match(sent$url, "/api/v1/courses/1/quizzes/7/groups$")
+  expect_equal(sent$body$data$quiz_groups[[1]],
+               list(name = "From the bank", pick_count = 2L, question_points = 1L,
+                    assessment_question_bank_id = 678))
+})
+
 test_that("reorder_quiz() sends the ids and types in order", {
   sent <- NULL
   httr2::local_mocked_responses(function(req) {

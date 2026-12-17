@@ -282,7 +282,11 @@ create_question_group <- function(
     httr2::req_perform() |>
     httr2::resp_body_json()
 
-  # Canvas returns the new group inside a list called quiz_groups
+  group_id_from_response(resp)
+}
+
+# Canvas returns a new group inside a list called quiz_groups
+group_id_from_response <- function(resp) {
   group <- if (is.null(resp$quiz_groups)) resp else resp$quiz_groups[[1]]
   group$id
 }
@@ -290,15 +294,25 @@ create_question_group <- function(
 
 #' Add questions from a question bank to a quiz
 #'
+#' Adds a question group to the quiz that Canvas fills from a question bank: each student gets `n`
+#' questions from the bank, picked at random. As with [create_question_group()], Canvas adds the
+#' group after the quiz's other questions and groups; use [reorder_quiz()] to change the order.
+#'
 #' @param quiz_id The id of the quiz to add questions to.
 #' @param bank_id The id of the question bank to pull questions from.
-#' @param title (Optional) The title of the quiz group to create for these questions. If `NULL` (default), no quiz group will be created and questions will be added to the quiz without a group.
-#' @param n The number of questions to randomly select from the question bank. Defaults to `1`.
-#' @param points The number of points each question added from the bank should be worth. Defaults to `1`.
+#' @param title The name of the group. Students don't see it. If `NULL` (default), the group is
+#'   created without a name.
+#' @param n The number of questions each student gets from the bank. Defaults to `1`.
+#' @param points The number of points each question picked from the bank is worth. Defaults to `1`.
 #' @param course_id The course id. Defaults to the value of the `CANVASQUIZ_COURSE_ID` environment variable.
 #' @param url The canvas url. Defaults to the value of the `CANVASQUIZ_URL` environment variable.
 #' @param token The canvas token. Defaults to the value of the `CANVASQUIZ_TOKEN` environment variable.
-#' @return The API response from adding the questions.
+#' @return The id of the new group, invisibly.
+#' @examples
+#' \dontrun{
+#' qid <- create_quiz("Arithmetic")
+#' add_question_from_bank(qid, bank_id = 678, title = "From the bank", n = 2)
+#' }
 #' @export
 add_question_from_bank <- function(
   quiz_id,
@@ -310,7 +324,7 @@ add_question_from_bank <- function(
   url = Sys.getenv("CANVASQUIZ_URL"),
   token = Sys.getenv("CANVASQUIZ_TOKEN")
 ) {
-  quizzes_url(course_id, url, token) |>
+  resp <- quizzes_url(course_id, url, token) |>
     httr2::req_url_path_append(paste0(quiz_id, "/groups")) |>
     httr2::req_body_json(list(
       quiz_groups = list(list(
@@ -320,10 +334,13 @@ add_question_from_bank <- function(
         assessment_question_bank_id = bank_id
       ))
     )) |>
-    httr2::req_perform()
+    httr2::req_perform() |>
+    httr2::resp_body_json()
 
   cli::cli_inform(
-    "Added {n} question{?s} from bank ID {.val bank_id} to quiz ID {.val quiz_id}."
+    "Added a group to quiz ID {.val {quiz_id}} that picks {n} question{?s} from bank ID {.val {bank_id}}."
   )
+
+  invisible(group_id_from_response(resp))
 }
 

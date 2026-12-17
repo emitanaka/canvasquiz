@@ -20,11 +20,12 @@ add_question_from_bank(
 
 \item{bank_id}{The id of the question bank to pull questions from.}
 
-\item{title}{(Optional) The title of the quiz group to create for these questions. If \code{NULL} (default), no quiz group will be created and questions will be added to the quiz without a group.}
+\item{title}{The name of the group. Students don't see it. If \code{NULL} (default), the group is
+created without a name.}
 
-\item{n}{The number of questions to randomly select from the question bank. Defaults to \code{1}.}
+\item{n}{The number of questions each student gets from the bank. Defaults to \code{1}.}
 
-\item{points}{The number of points each question added from the bank should be worth. Defaults to \code{1}.}
+\item{points}{The number of points each question picked from the bank is worth. Defaults to \code{1}.}
 
 \item{course_id}{The course id. Defaults to the value of the \code{CANVASQUIZ_COURSE_ID} environment variable.}
 
@@ -33,8 +34,16 @@ add_question_from_bank(
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
 \value{
-The API response from adding the questions.
+The id of the new group, invisibly.
 }
 \description{
-Add questions from a question bank to a quiz
+Adds a question group to the quiz that Canvas fills from a question bank: each student gets \code{n}
+questions from the bank, picked at random. As with \code{\link[=create_question_group]{create_question_group()}}, Canvas adds the
+group after the quiz's other questions and groups; use \code{\link[=reorder_quiz]{reorder_quiz()}} to change the order.
+}
+\examples{
+\dontrun{
+qid <- create_quiz("Arithmetic")
+add_question_from_bank(qid, bank_id = 678, title = "From the bank", n = 2)
+}
 }
