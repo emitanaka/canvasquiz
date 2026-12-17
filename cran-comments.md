@@ -7,6 +7,7 @@
 ## Test environments
 
 * local macOS 27.2 (aarch64), R 4.5.2
+* win-builder: Windows Server 2022 (x86_64), R-devel (2026-12-16 r91107 ucrt)
 
 ## Examples, tests and vignettes
 
