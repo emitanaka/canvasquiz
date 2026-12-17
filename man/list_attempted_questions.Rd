@@ -12,20 +12,32 @@ list_attempted_questions(
 )
 }
 \arguments{
+\item{quiz_id}{The id of the quiz.}
+
 \item{course_id}{The course id. Defaults to the value of the \code{CANVASQUIZ_COURSE_ID} environment variable.}
 
 \item{url}{The canvas url. Defaults to the value of the \code{CANVASQUIZ_URL} environment variable.}
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+A data frame with one row for each question that was attempted: its id, quiz id,
+position, name, type and text, the ids of the submissions that attempted it (a list column,
+\code{submission_id}), and their number (\code{n}).
+}
 \description{
 List attempted questions for a quiz
 }
+\examples{
+\dontrun{
+list_attempted_questions(quiz_id = 12345)
+}
+}
 \seealso{
-Other submissions: 
-\code{\link{list_submissions}()},
-\code{\link{submission_info}()},
-\code{\link{submission_overview}()},
-\code{\link{submission_questions}()}
+Other submissions:
+\code{\link[=list_submissions]{list_submissions()}},
+\code{\link[=submission_info]{submission_info()}},
+\code{\link[=submission_overview]{submission_overview()}},
+\code{\link[=submission_questions]{submission_questions()}}
 }
 \concept{submissions}

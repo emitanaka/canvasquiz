@@ -25,13 +25,24 @@ get_canvas_token()
 \arguments{
 \item{course_id}{The Canvas course ID to use for API calls.}
 
-\item{url}{The base URL for the Canvas instance (e.g., "https://
-canvas.instructure.com").}
+\item{url}{The base URL for the Canvas instance (e.g., "https://canvas.instructure.com").}
 
 \item{token}{The API token for authenticating with the Canvas API.}
+}
+\value{
+The \code{set_} functions return \code{TRUE} invisibly if the environment variable was set. The
+\code{get_} functions return the current value of the environment variable, or \code{""} if it isn't set.
 }
 \description{
 These functions set and retrieve the Canvas course ID, URL, and token from
 environment variables. This allows for easy configuration of API calls to the
 Canvas API without hardcoding sensitive information in the code.
+}
+\examples{
+\dontrun{
+set_canvas_url("https://canvas.anu.edu.au")
+set_canvas_course_id("12345")
+set_canvas_token("your_access_token")
+get_canvas_course_id()
+}
 }

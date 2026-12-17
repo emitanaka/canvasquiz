@@ -13,19 +13,28 @@ answer_mcq(correct, choices, multiple = length(correct) > 1)
 
 \item{multiple}{Logical. Whether the question allows multiple correct answers. Defaults to \code{TRUE} if \code{correct} has more than one element.}
 }
+\value{
+An answer object to give to the \code{answers} argument of \code{\link[=create_question]{create_question()}}.
+}
 \description{
 Answer for a multiple choice question
 }
+\examples{
+# one correct answer
+answer_mcq("2", choices = c("2", "10", "12"))
+# several correct answers
+answer_mcq(c("2", "3", "5"), choices = c("2", "3", "4", "5"))
+}
 \seealso{
-Other answer-functions: 
-\code{\link{answer_essay}()},
-\code{\link{answer_matching}()},
-\code{\link{answer_multiple}()},
-\code{\link{answer_none}()},
-\code{\link{answer_num}()},
-\code{\link{answer_single}()},
-\code{\link{answer_text}()},
-\code{\link{answer_true_false}()},
-\code{\link{answer_upload_file}()}
+Other answer-functions:
+\code{\link[=answer_essay]{answer_essay()}},
+\code{\link[=answer_matching]{answer_matching()}},
+\code{\link[=answer_multiple]{answer_multiple()}},
+\code{\link[=answer_none]{answer_none()}},
+\code{\link[=answer_num]{answer_num()}},
+\code{\link[=answer_single]{answer_single()}},
+\code{\link[=answer_text]{answer_text()}},
+\code{\link[=answer_true_false]{answer_true_false()}},
+\code{\link[=answer_upload_file]{answer_upload_file()}}
 }
 \concept{answer-functions}

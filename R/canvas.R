@@ -5,10 +5,18 @@
 #' Canvas API without hardcoding sensitive information in the code.
 #'
 #' @param course_id The Canvas course ID to use for API calls.
-#' @param url The base URL for the Canvas instance (e.g., "https://
-#' canvas.instructure.com").
+#' @param url The base URL for the Canvas instance (e.g., "https://canvas.instructure.com").
 #' @param token The API token for authenticating with the Canvas API.
 #'
+#' @return The `set_` functions return `TRUE` invisibly if the environment variable was set. The
+#'   `get_` functions return the current value of the environment variable, or `""` if it isn't set.
+#' @examples
+#' \dontrun{
+#' set_canvas_url("https://canvas.anu.edu.au")
+#' set_canvas_course_id("12345")
+#' set_canvas_token("your_access_token")
+#' get_canvas_course_id()
+#' }
 #' @name canvas
 #' @export
 set_canvas_course_id <- function(

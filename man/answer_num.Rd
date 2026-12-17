@@ -23,19 +23,32 @@ answer_num_range(lower, upper = lower)
 
 \item{upper}{The upper bound of the acceptable answer range.}
 }
+\value{
+An answer object to give to the \code{answers} argument of \code{\link[=create_question]{create_question()}}.
+}
 \description{
 A numerical answer question with an exact answer
 }
+\examples{
+# exactly 4
+answer_num(4)
+# within 0.1 of the square root of 2
+answer_num(sqrt(2), tol = 0.1)
+# the square root of 2, correct to 1 decimal place
+answer_num_precision(sqrt(2), precision = 1)
+# anything from 3.14 to 3.15
+answer_num_range(3.14, 3.15)
+}
 \seealso{
-Other answer-functions: 
-\code{\link{answer_essay}()},
-\code{\link{answer_matching}()},
-\code{\link{answer_mcq}()},
-\code{\link{answer_multiple}()},
-\code{\link{answer_none}()},
-\code{\link{answer_single}()},
-\code{\link{answer_text}()},
-\code{\link{answer_true_false}()},
-\code{\link{answer_upload_file}()}
+Other answer-functions:
+\code{\link[=answer_essay]{answer_essay()}},
+\code{\link[=answer_matching]{answer_matching()}},
+\code{\link[=answer_mcq]{answer_mcq()}},
+\code{\link[=answer_multiple]{answer_multiple()}},
+\code{\link[=answer_none]{answer_none()}},
+\code{\link[=answer_single]{answer_single()}},
+\code{\link[=answer_text]{answer_text()}},
+\code{\link[=answer_true_false]{answer_true_false()}},
+\code{\link[=answer_upload_file]{answer_upload_file()}}
 }
 \concept{answer-functions}

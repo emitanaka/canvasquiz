@@ -20,6 +20,14 @@ count_submissions(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+The number of students who submitted the quiz.
+}
 \description{
 Count the number of quiz submissions
+}
+\examples{
+\dontrun{
+count_submissions(quiz_id = 12345)
+}
 }

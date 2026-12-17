@@ -26,3 +26,9 @@ A list of options to be passed to the \code{results} or \code{answer} parameters
 \description{
 Options for showing quiz results or answers
 }
+\examples{
+# show results only after the last attempt
+opt_show(last_attempt = TRUE)
+# hide the correct answers, and shuffle the answer choices
+c(opt_hide(), opt_shuffle())
+}

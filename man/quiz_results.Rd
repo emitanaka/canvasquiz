@@ -22,10 +22,21 @@ quiz_results(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 
-\item{n}{The maximum number of quiz submissions to retrieve.}
+\item{n}{The maximum number of quiz submissions to retrieve. Defaults to the number of
+submissions; see \code{\link[=count_submissions]{count_submissions()}}.}
 
 \item{tz}{The timezone to use for the started_at and finished_at columns. Defaults to the system timezone.}
 }
+\value{
+A data frame with one row for each student: their user id, name and SIS user id, when
+they started and finished, the time taken, their score, and a link to their submission. An
+empty data frame if the quiz has no submissions.
+}
 \description{
 Quiz results with user information
+}
+\examples{
+\dontrun{
+quiz_results(quiz_id = 12345)
+}
 }

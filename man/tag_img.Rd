@@ -30,10 +30,26 @@ upload_tag_img(
 \item{class}{Optional CSS class to apply to the \verb{<img>} tag.}
 
 \item{course_id}{The ID of the Canvas course where the file is stored (default is taken from the environment variable \code{CANVASQUIZ_COURSE_ID}).}
+
+\item{file_path}{The path to the image file to upload.}
+
+\item{folder_id}{The ID of the folder to upload the file to. See \code{\link[=upload_file]{upload_file()}}.}
+
+\item{url}{The canvas url. Defaults to the value of the \code{CANVASQUIZ_URL} environment variable.}
+
+\item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
 \value{
 A character string containing the HTML \verb{<img>} tag for the specified image file.
 }
 \description{
-This function creates an HTML \verb{<img>} tag that can be used to display an image file stored in a Canvas course. The image will be displayed at 50\% width.
+This function creates an HTML \verb{<img>} tag that can be used to display an image file stored in a
+Canvas course, for example in the text of a question. \code{upload_tag_img()} uploads the image with
+\code{\link[=upload_file]{upload_file()}} first.
+}
+\examples{
+tag_img(678, width = "50\%", course_id = 12345)
+\dontrun{
+upload_tag_img("figure.png", folder_id = 123)
+}
 }

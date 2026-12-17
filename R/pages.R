@@ -1,5 +1,11 @@
 #' List pages in a course
+#'
 #' @inheritParams list_files
+#' @return A data frame with one row for each page.
+#' @examples
+#' \dontrun{
+#' list_pages()
+#' }
 #' @export
 list_pages <- function(
   course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),

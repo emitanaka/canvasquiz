@@ -7,7 +7,10 @@
 answer_multiple(...)
 }
 \arguments{
-\item{...}{Multiple dropdown answer objects created by \code{\link[=dropdown]{dropdown()}} or \code{\link[=fill_in_the_blank]{fill_in_the_blank()}}..}
+\item{...}{Multiple dropdown answer objects created by \code{\link[=dropdown]{dropdown()}} or \code{\link[=fill_in_the_blank]{fill_in_the_blank()}}.}
+}
+\value{
+An answer object to give to the \code{answers} argument of \code{\link[=create_question]{create_question()}}.
 }
 \description{
 This function allows you to create a question with multiple parts, such as multiple dropdowns or fill-in-the-blank questions with multiple blanks. Each part is created with a separate answer object (e.g. created by \code{dropdown()} or \code{fill_in_the_blank()}) and then combined into a single question with this function.
@@ -19,16 +22,27 @@ All answer parts must be of the same type (e.g. all dropdowns or all fill-in-the
 
 For fill-in-the-blank questions, the answer may be marked incorrect even if it is technically correct. This seems to be the result of encoding. If you manually edit and resave the questions, this seems to fix the issue.
 }
+\examples{
+# use with the question text "Roses are [color1], violets are [color2]."
+answer_multiple(
+  dropdown("red", choices = c("red", "blue", "yellow"), id = "color1"),
+  dropdown("blue", choices = c("red", "blue", "yellow"), id = "color2")
+)
+answer_multiple(
+  fill_in_the_blank("red", id = "color1"),
+  fill_in_the_blank("blue", id = "color2")
+)
+}
 \seealso{
-Other answer-functions: 
-\code{\link{answer_essay}()},
-\code{\link{answer_matching}()},
-\code{\link{answer_mcq}()},
-\code{\link{answer_none}()},
-\code{\link{answer_num}()},
-\code{\link{answer_single}()},
-\code{\link{answer_text}()},
-\code{\link{answer_true_false}()},
-\code{\link{answer_upload_file}()}
+Other answer-functions:
+\code{\link[=answer_essay]{answer_essay()}},
+\code{\link[=answer_matching]{answer_matching()}},
+\code{\link[=answer_mcq]{answer_mcq()}},
+\code{\link[=answer_none]{answer_none()}},
+\code{\link[=answer_num]{answer_num()}},
+\code{\link[=answer_single]{answer_single()}},
+\code{\link[=answer_text]{answer_text()}},
+\code{\link[=answer_true_false]{answer_true_false()}},
+\code{\link[=answer_upload_file]{answer_upload_file()}}
 }
 \concept{answer-functions}

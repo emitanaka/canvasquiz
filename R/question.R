@@ -16,7 +16,13 @@
 #' @param neutral_comments Comment to display regardless of how the student answered.
 #' @inheritParams quiz_questions
 #'
-#' @return A list representing the quiz question.
+#' @return A list representing the quiz question, including its id as `question_id`.
+#' @examples
+#' \dontrun{
+#' qid <- create_quiz("Quiz 1")
+#' create_question("What is 2 + 2?", answers = answer_num(4), quiz_id = qid)
+#' create_question("The Earth is flat.", answers = answer_true_false(FALSE), quiz_id = qid)
+#' }
 #' @export
 create_question <- function(
   text = NULL,
@@ -131,7 +137,16 @@ print.canvas_question <- function(x, ...) {
 
 #' Update a quiz question
 #'
+#' Arguments left as `NULL` keep their current value.
+#'
+#' @param question_id The id of the question to update.
+#' @param quiz_id The id of the quiz the question is in.
 #' @inheritParams create_question
+#' @return `NULL`, invisibly. Called to update the question.
+#' @examples
+#' \dontrun{
+#' update_question(question_id = 67890, quiz_id = 12345, points = 2)
+#' }
 #' @export
 update_question <- function(
   question_id,
@@ -176,6 +191,7 @@ update_question <- function(
       "Question {.val {title}} (ID {.val {question_id}}) is updated."
     )
   }
+  invisible(NULL)
 }
 
 
@@ -194,7 +210,13 @@ question_info <- function(question_id,
 #' List quiz questions in a course
 #'
 #' @inheritParams quiz_questions
-#' @return A data frame of quiz questions with their details.
+#' @return A data frame of quiz questions with their details. `list_question_groups()` gives a
+#'   data frame of the quiz's question groups.
+#' @examples
+#' \dontrun{
+#' list_questions(quiz_id = 12345)
+#' list_question_groups(quiz_id = 12345)
+#' }
 #' @export
 list_questions <- function(
   quiz_id = NULL,

@@ -42,8 +42,19 @@ create_quiz(
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
 \value{
-The quiz id.
+The id of the new quiz. Functions that take a \code{quiz_id} use it by default; see
+\code{\link[=last_quiz_id]{last_quiz_id()}}.
 }
 \description{
 Create a quiz with a number of customizable parameters.
+}
+\examples{
+\dontrun{
+qid <- create_quiz(
+  title = "Quiz 1",
+  description = "This assessment is 30 minutes with only one attempt.",
+  quiz_type = "practice_quiz",
+  attempts = attempt_options(n = 1, time = 30)
+)
+}
 }

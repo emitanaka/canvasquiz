@@ -15,6 +15,13 @@
 #' @param y Additional parameter for certain question types. See details for the expected format based on the type of question.
 #' @inheritParams answer_num_precision
 #' @inheritParams answer_num_range
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' answer_single(TRUE)
+#' answer_single(4)
+#' answer_single(3.14, 3.15)
+#' answer_single("2", c("2", "10", "12"))
+#' answer_single(c(France = "Paris", Japan = "Tokyo"), "Madrid")
 #' @family answer-functions
 #' @export
 answer_single <- function(x, y = NULL, tol = 0, precision = 0) {
@@ -50,6 +57,12 @@ answer_single <- function(x, y = NULL, tol = 0, precision = 0) {
 #' @param choices Character vector of answer choices.
 #' @param multiple Logical. Whether the question allows multiple correct answers. Defaults to `TRUE` if `correct` has more than one element.
 #'
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' # one correct answer
+#' answer_mcq("2", choices = c("2", "10", "12"))
+#' # several correct answers
+#' answer_mcq(c("2", "3", "5"), choices = c("2", "3", "4", "5"))
 #' @family answer-functions
 #' @export
 answer_mcq <- function(correct, choices, multiple = length(correct) > 1) {
@@ -80,6 +93,9 @@ answer_mcq <- function(correct, choices, multiple = length(correct) > 1) {
 #' True or False Question
 #'
 #' @param correct Logical. Whether the correct answer is `TRUE` or `FALSE`.
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' answer_true_false(FALSE)
 #' @family answer-functions
 #' @export
 answer_true_false <- function(correct = TRUE) {
@@ -100,7 +116,18 @@ answer_true_false <- function(correct = TRUE) {
 #'
 #' For fill-in-the-blank questions, the answer may be marked incorrect even if it is technically correct. This seems to be the result of encoding. If you manually edit and resave the questions, this seems to fix the issue.
 #'
-#' @param ... Multiple dropdown answer objects created by [dropdown()] or [fill_in_the_blank()]..
+#' @param ... Multiple dropdown answer objects created by [dropdown()] or [fill_in_the_blank()].
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' # use with the question text "Roses are [color1], violets are [color2]."
+#' answer_multiple(
+#'   dropdown("red", choices = c("red", "blue", "yellow"), id = "color1"),
+#'   dropdown("blue", choices = c("red", "blue", "yellow"), id = "color2")
+#' )
+#' answer_multiple(
+#'   fill_in_the_blank("red", id = "color1"),
+#'   fill_in_the_blank("blue", id = "color2")
+#' )
 #' @family answer-functions
 #' @export
 answer_multiple <- function(...) {
@@ -120,9 +147,16 @@ answer_multiple <- function(...) {
   }
 }
 
-#' Create a dropdown answer for a fill-in-multiple-blanks question
+#' Create a dropdown answer for a multiple dropdowns question
+#'
+#' Combine dropdowns into one question with [answer_multiple()].
+#'
 #' @inheritParams answer_mcq
-#' @param blank_id The ID of the blank this dropdown corresponds to.
+#' @param id The ID of the blank this dropdown corresponds to. The question text marks where the
+#'   dropdown goes with the ID in square brackets, e.g. `[color1]` for `id = "color1"`.
+#' @return A list describing one dropdown, to give to [answer_multiple()].
+#' @examples
+#' dropdown("red", choices = c("red", "blue", "yellow"), id = "color1")
 #' @export
 dropdown <- function(correct, choices, id = NULL) {
   lapply(choices, function(text) {
@@ -137,8 +171,15 @@ dropdown <- function(correct, choices, id = NULL) {
 }
 
 #' Create a fill-in-the-blank answer for a fill-in-multiple-blanks question
+#'
+#' Combine blanks into one question with [answer_multiple()].
+#'
 #' @param correct The correct answer text for this blank.
-#' @param id The ID of the blank this answer corresponds to.
+#' @param id The ID of the blank this answer corresponds to. The question text marks where the
+#'   blank goes with the ID in square brackets, e.g. `[color1]` for `id = "color1"`.
+#' @return A list describing one blank, to give to [answer_multiple()].
+#' @examples
+#' fill_in_the_blank("red", id = "color1")
 #' @export
 fill_in_the_blank <- function(correct, id = NULL) {
   list(list(answer_text = correct, blank_id = id, class = "fitb"))
@@ -146,6 +187,9 @@ fill_in_the_blank <- function(correct, id = NULL) {
 
 #' A short answer question
 #' @param correct The correct answer text.
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' answer_text("Paris")
 #' @family answer-functions
 #' @export
 answer_text <- function(correct) {
@@ -158,6 +202,16 @@ answer_text <- function(correct) {
 #' @param precision The number of decimal places the answer must be correct to.
 #' @param lower The lower bound of the acceptable answer range.
 #' @param upper The upper bound of the acceptable answer range.
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' # exactly 4
+#' answer_num(4)
+#' # within 0.1 of the square root of 2
+#' answer_num(sqrt(2), tol = 0.1)
+#' # the square root of 2, correct to 1 decimal place
+#' answer_num_precision(sqrt(2), precision = 1)
+#' # anything from 3.14 to 3.15
+#' answer_num_range(3.14, 3.15)
 #' @family answer-functions
 #' @export
 answer_num <- function(value, tol = 0) {
@@ -207,6 +261,13 @@ answer_num_range <- function(lower, upper = lower) {
 #' @param left Character vector of the left-hand side items to be matched.
 #' @param right Character vector of the right-hand side items to be matched. Must be the same length as `left`.
 #' @param extra_choices Character vector of extra choices that can be used as incorrect matches. Optional.
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' answer_matching(
+#'   left = c("France", "Japan", "Australia"),
+#'   right = c("Paris", "Tokyo", "Canberra"),
+#'   extra_choices = c("Madrid", "Beijing", "Wellington")
+#' )
 #' @family answer-functions
 #' @export
 answer_matching <- function(left, right, extra_choices = "") {
@@ -225,6 +286,9 @@ answer_matching <- function(left, right, extra_choices = "") {
 
 #' Answer for an essay question
 #'
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' answer_essay()
 #' @family answer-functions
 #' @export
 answer_essay <- function() {
@@ -233,6 +297,9 @@ answer_essay <- function() {
 
 #' A file upload question
 #'
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' answer_upload_file()
 #' @family answer-functions
 #' @export
 answer_upload_file <- function() {
@@ -241,6 +308,11 @@ answer_upload_file <- function() {
 
 #' A text-only question with no answers
 #'
+#' Use it for text that isn't a question, such as instructions.
+#'
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' answer_none()
 #' @family answer-functions
 #' @export
 answer_none <- function() {
@@ -249,6 +321,15 @@ answer_none <- function() {
 
 #' Answer for a fill-in-multiple-blanks question
 #'
+#' [answer_multiple()] with [fill_in_the_blank()] does the same, one blank at a time.
+#'
+#' @param answers Character vector of the correct answer for each blank.
+#' @param blank_ids Character vector of the ID of each blank, in the same order as `answers`. The
+#'   question text marks where each blank goes with its ID in square brackets, e.g. `[color1]`.
+#' @return An answer object to give to the `answers` argument of [create_question()].
+#' @examples
+#' # use with the question text "Roses are [color1], violets are [color2]."
+#' answer_fill_in_multiple_blanks(c("red", "blue"), blank_ids = c("color1", "color2"))
 #' @export
 answer_fill_in_multiple_blanks <- function(answers, blank_ids) {
   if (length(answers) != length(blank_ids)) {
@@ -284,7 +365,7 @@ print.matching_question <- function(x, ...) {
       right <- attr(x, "answer")$right
       extra_choices <- attr(x, "answer")$extra_choices
       for (i in seq_along(left)) {
-        cli::cat_bullet(paste0(left[i], " → ", right[i]), bullet_col = "green", bullet = "tick")
+        cli::cat_bullet(paste0(left[i], " \u2192 ", right[i]), bullet_col = "green", bullet = "tick")
       }
       if (length(extra_choices) > 0) {
         cli::cli_alert_info(
@@ -299,7 +380,7 @@ print.numerical_question <- function(x, ...) {
       if (type == "exact_answer") {
         cli::cat_bullet(paste0(
           x[[1]]$answer_exact,
-          " ± ",
+          " \u00b1 ",
           x[[1]]$answer_error_margin
         ), bullet_col = "green", bullet = "tick")
       } else if (type == "precision_answer") {

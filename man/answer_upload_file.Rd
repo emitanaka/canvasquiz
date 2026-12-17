@@ -6,19 +6,25 @@
 \usage{
 answer_upload_file()
 }
+\value{
+An answer object to give to the \code{answers} argument of \code{\link[=create_question]{create_question()}}.
+}
 \description{
 A file upload question
 }
+\examples{
+answer_upload_file()
+}
 \seealso{
-Other answer-functions: 
-\code{\link{answer_essay}()},
-\code{\link{answer_matching}()},
-\code{\link{answer_mcq}()},
-\code{\link{answer_multiple}()},
-\code{\link{answer_none}()},
-\code{\link{answer_num}()},
-\code{\link{answer_single}()},
-\code{\link{answer_text}()},
-\code{\link{answer_true_false}()}
+Other answer-functions:
+\code{\link[=answer_essay]{answer_essay()}},
+\code{\link[=answer_matching]{answer_matching()}},
+\code{\link[=answer_mcq]{answer_mcq()}},
+\code{\link[=answer_multiple]{answer_multiple()}},
+\code{\link[=answer_none]{answer_none()}},
+\code{\link[=answer_num]{answer_num()}},
+\code{\link[=answer_single]{answer_single()}},
+\code{\link[=answer_text]{answer_text()}},
+\code{\link[=answer_true_false]{answer_true_false()}}
 }
 \concept{answer-functions}

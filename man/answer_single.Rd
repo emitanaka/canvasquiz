@@ -15,6 +15,9 @@ answer_single(x, y = NULL, tol = 0, precision = 0)
 
 \item{precision}{The number of decimal places the answer must be correct to.}
 }
+\value{
+An answer object to give to the \code{answers} argument of \code{\link[=create_question]{create_question()}}.
+}
 \description{
 This function is a wrapper that creates the appropriate answer object based on the input. It can handle multiple choice questions, true/false questions, short answer questions, numerical questions (with exact answers, precision-based answers, or range-based answers), and matching questions. The function will automatically determine the type of question based on the format of the input and create the corresponding answer object using the appropriate helper functions.
 }
@@ -29,16 +32,23 @@ The function uses the following logic to determine the type of question:
 \item If the input format does not match any of the above cases, the function throws an error indicating that the answer format is unsupported.
 }
 }
+\examples{
+answer_single(TRUE)
+answer_single(4)
+answer_single(3.14, 3.15)
+answer_single("2", c("2", "10", "12"))
+answer_single(c(France = "Paris", Japan = "Tokyo"), "Madrid")
+}
 \seealso{
-Other answer-functions: 
-\code{\link{answer_essay}()},
-\code{\link{answer_matching}()},
-\code{\link{answer_mcq}()},
-\code{\link{answer_multiple}()},
-\code{\link{answer_none}()},
-\code{\link{answer_num}()},
-\code{\link{answer_text}()},
-\code{\link{answer_true_false}()},
-\code{\link{answer_upload_file}()}
+Other answer-functions:
+\code{\link[=answer_essay]{answer_essay()}},
+\code{\link[=answer_matching]{answer_matching()}},
+\code{\link[=answer_mcq]{answer_mcq()}},
+\code{\link[=answer_multiple]{answer_multiple()}},
+\code{\link[=answer_none]{answer_none()}},
+\code{\link[=answer_num]{answer_num()}},
+\code{\link[=answer_text]{answer_text()}},
+\code{\link[=answer_true_false]{answer_true_false()}},
+\code{\link[=answer_upload_file]{answer_upload_file()}}
 }
 \concept{answer-functions}

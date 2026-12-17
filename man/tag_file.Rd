@@ -3,8 +3,7 @@
 \name{tag_file}
 \alias{tag_file}
 \alias{upload_tag_file}
-\title{Generate an HTML link to download a file in a Canvas course
-This function creates an HTML link that allows users to download a file stored in a Canvas course. The link will point to the download URL for the specified file.}
+\title{Generate an HTML link to download a file in a Canvas course}
 \usage{
 tag_file(file_id, text = "Download")
 
@@ -21,11 +20,28 @@ upload_tag_file(
 \item{file_id}{The file ID of the file in Canvas.}
 
 \item{text}{The text to display for the download link (default is "Download").}
+
+\item{file_path}{The path to the file to upload.}
+
+\item{folder_id}{The ID of the folder to upload the file to. See \code{\link[=upload_file]{upload_file()}}.}
+
+\item{course_id}{The course id. Defaults to the value of the \code{CANVASQUIZ_COURSE_ID} environment variable.}
+
+\item{url}{The canvas url. Defaults to the value of the \code{CANVASQUIZ_URL} environment variable.}
+
+\item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
 \value{
 A character string containing the HTML link to download the specified file.
 }
 \description{
-Generate an HTML link to download a file in a Canvas course
-This function creates an HTML link that allows users to download a file stored in a Canvas course. The link will point to the download URL for the specified file.
+This function creates an HTML link that allows users to download a file stored in a Canvas
+course. The link will point to the download URL for the specified file. \code{upload_tag_file()}
+uploads the file with \code{\link[=upload_file]{upload_file()}} first.
+}
+\examples{
+tag_file(678, text = "Download the data")
+\dontrun{
+upload_tag_file("data.csv", folder_id = 123)
+}
 }

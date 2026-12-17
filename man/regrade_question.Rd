@@ -19,7 +19,16 @@ regrade_question(
 \arguments{
 \item{question_id}{The ID of the question to regrade.}
 
+\item{quiz_id}{The ID of the quiz the question is in.}
+
 \item{answer}{The answer to regrade. Can be numeric or character or one of the answer functions.}
+
+\item{fudge_points}{Points to add to, or with a negative number take from, the submission's
+total score. \code{NULL} (default) leaves them unchanged.}
+
+\item{score}{The new score for the question.}
+
+\item{comment}{A comment on the question for the student.}
 
 \item{course_id}{The course id. Defaults to the value of the \code{CANVASQUIZ_COURSE_ID} environment variable.}
 
@@ -27,6 +36,18 @@ regrade_question(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+The ids of the submissions that were updated, invisibly.
+}
 \description{
 If you leave the answer as NULL, it will not filter the submissions.
+}
+\examples{
+\dontrun{
+regrade_question(question_id = 238187,
+                 quiz_id = 23542,
+                 answer = answer_num(7, tol = 0.01),
+                 score = 2,
+                 comment = "Regraded to 2 points since the answer is correct.")
+}
 }

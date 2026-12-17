@@ -12,8 +12,17 @@
 #' @param assignment_group_id integer. The assignment group ID to put the assignment in. Defaults to the top assignment group in the course. Only valid if `quiz_type` is "`assignment`" or "`graded_survey`".
 #' @inheritParams quiz_questions
 #'
-#' @return The quiz id.
-#'
+#' @return The id of the new quiz. Functions that take a `quiz_id` use it by default; see
+#'   [last_quiz_id()].
+#' @examples
+#' \dontrun{
+#' qid <- create_quiz(
+#'   title = "Quiz 1",
+#'   description = "This assessment is 30 minutes with only one attempt.",
+#'   quiz_type = "practice_quiz",
+#'   attempts = attempt_options(n = 1, time = 30)
+#' )
+#' }
 #' @export
 create_quiz <- function(
   title,
@@ -72,6 +81,11 @@ create_quiz <- function(
 #' @param access_code Password required to access the quiz. Set to `NULL` for no restriction (default).
 #' @param ip_filter Restrict access to computers in a specified IP range. Filters can be a comma-separated list of addresses, or address/mask. Examples: `"192.168.1.1,192.168.1.2"` or `"192.168.1.0/24"`. Set to `NULL` for no restriction (default).
 #' @return A list of options to be passed to [create_quiz()].
+#' @examples
+#' # one attempt with a 30 minute time limit
+#' attempt_options(n = 1, time = 30)
+#' # unlimited attempts, keeping the latest score, with answers shuffled
+#' attempt_options(n = Inf, score = "latest", answer = c(opt_show(), opt_shuffle()))
 #' @export
 attempt_options <- function(
   n = 1,
@@ -156,6 +170,11 @@ attempt_options <- function(
 #' @param one_time logical. Whether to show results/answers only immediately after submission.
 #' @param at POSIXct. Date and time to control when results/answers become visible or hidden. If `show = TRUE`, results/answers become visible at this date and time. If `hide = TRUE`, results/answers become hidden at this date/time.
 #' @return A list of options to be passed to the `results` or `answer` parameters of [attempt_options()].
+#' @examples
+#' # show results only after the last attempt
+#' opt_show(last_attempt = TRUE)
+#' # hide the correct answers, and shuffle the answer choices
+#' c(opt_hide(), opt_shuffle())
 #' @name attempt-options
 #' @export
 opt_show <- function(last_attempt = FALSE, one_time = FALSE, at = NULL) {
@@ -184,7 +203,11 @@ opt_shuffle <- function() {
 #' @param course_id The course id. Defaults to the value of the `CANVASQUIZ_COURSE_ID` environment variable.
 #' @param url The canvas url. Defaults to the value of the `CANVASQUIZ_URL` environment variable.
 #' @param token The canvas token. Defaults to the value of the `CANVASQUIZ_TOKEN` environment variable.
-#' @return A list of quiz questions.
+#' @return A list with one element for each question in the quiz, as returned by the 'Canvas' API.
+#' @examples
+#' \dontrun{
+#' quiz_questions(quiz_id = 12345)
+#' }
 #' @export
 quiz_questions <- function(
   quiz_id,
@@ -254,6 +277,11 @@ reorder_quiz <- function(
 #'
 #' @inheritParams quiz_questions
 #' @param question_id The id of the question to delete.
+#' @return `NULL`, invisibly. Called to delete the question.
+#' @examples
+#' \dontrun{
+#' delete_quiz_question(quiz_id = 12345, question_id = 67890)
+#' }
 #' @export
 delete_quiz_question <- function(
   quiz_id,
@@ -268,11 +296,18 @@ delete_quiz_question <- function(
     httr2::req_perform()
 
   cli::cli_alert_success("Question ID {.val {question_id}} is deleted.")
+  invisible(NULL)
 }
 
 #' Delete a quiz
 #'
 #' @inheritParams quiz_questions
+#' @param quiz_id The id of the quiz to delete, or a vector of ids to delete several.
+#' @return `NULL`, invisibly. Called to delete the quizzes.
+#' @examples
+#' \dontrun{
+#' delete_quiz(12345)
+#' }
 #' @export
 delete_quiz <- function(
   quiz_id,
@@ -288,6 +323,7 @@ delete_quiz <- function(
 
     cli::cli_alert_success("Quiz ID {.val {qiz}} is deleted.")
   }
+  invisible(NULL)
 }
 
 
@@ -316,6 +352,10 @@ delete_quiz <- function(
 #'
 #' @inheritParams quiz_questions
 #' @return A data frame of quizzes with their details.
+#' @examples
+#' \dontrun{
+#' list_quizzes()
+#' }
 #' @export
 list_quizzes <- function(
   course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
@@ -340,18 +380,23 @@ list_quizzes <- function(
 #' Use with caution! This function will delete all quizzes in the course after asking for confirmation. It will not delete quiz question banks.
 #' 
 #' @inheritParams quiz_questions
-#'
+#' @return `NULL`, invisibly. Called to delete the quizzes.
+#' @examples
+#' \dontrun{
+#' delete_all_quizzes()
+#' }
 #' @export
 delete_all_quizzes <- function(
   course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
   url = Sys.getenv("CANVASQUIZ_URL"),
   token = Sys.getenv("CANVASQUIZ_TOKEN")
 ) {
+  # askYesNo() gives NA when the user chooses cancel
   if (
-    utils::askYesNo(
+    isTRUE(utils::askYesNo(
       "Are you sure you want to delete all quizzes in this course?",
       default = FALSE
-    )
+    ))
   ) {
     quizzes <- list_quizzes(course_id, url, token)
     if (nrow(quizzes) == 0) {
@@ -362,6 +407,7 @@ delete_all_quizzes <- function(
   } else {
     cli::cli_alert_info("Operation cancelled. No quizzes were deleted.")
   }
+  invisible(NULL)
 }
 
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/submission.R
 \name{submission_questions}
 \alias{submission_questions}
-\title{List attempted questions for a quiz}
+\title{List the questions in a quiz submission}
 \usage{
 submission_questions(
   submission_id,
@@ -17,14 +17,23 @@ submission_questions(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+A data frame with one row for each question: its id, quiz id, position, name, type and
+text, and the submission id.
+}
 \description{
-List attempted questions for a quiz
+List the questions in a quiz submission
+}
+\examples{
+\dontrun{
+submission_questions(submission_id = 70081)
+}
 }
 \seealso{
-Other submissions: 
-\code{\link{list_attempted_questions}()},
-\code{\link{list_submissions}()},
-\code{\link{submission_info}()},
-\code{\link{submission_overview}()}
+Other submissions:
+\code{\link[=list_attempted_questions]{list_attempted_questions()}},
+\code{\link[=list_submissions]{list_submissions()}},
+\code{\link[=submission_info]{submission_info()}},
+\code{\link[=submission_overview]{submission_overview()}}
 }
 \concept{submissions}

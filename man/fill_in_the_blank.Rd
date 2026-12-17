@@ -9,8 +9,15 @@ fill_in_the_blank(correct, id = NULL)
 \arguments{
 \item{correct}{The correct answer text for this blank.}
 
-\item{id}{The ID of the blank this answer corresponds to.}
+\item{id}{The ID of the blank this answer corresponds to. The question text marks where the
+blank goes with the ID in square brackets, e.g. \verb{[color1]} for \code{id = "color1"}.}
+}
+\value{
+A list describing one blank, to give to \code{\link[=answer_multiple]{answer_multiple()}}.
 }
 \description{
-Create a fill-in-the-blank answer for a fill-in-multiple-blanks question
+Combine blanks into one question with \code{\link[=answer_multiple]{answer_multiple()}}.
+}
+\examples{
+fill_in_the_blank("red", id = "color1")
 }

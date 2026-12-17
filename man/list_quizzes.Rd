@@ -23,3 +23,8 @@ A data frame of quizzes with their details.
 \description{
 Currently only a maximum of 100 quizzes will be returned.
 }
+\examples{
+\dontrun{
+list_quizzes()
+}
+}

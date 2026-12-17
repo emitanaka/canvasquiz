@@ -44,3 +44,9 @@ A list of options to be passed to \code{\link[=create_quiz]{create_quiz()}}.
 \description{
 A quiz attempt options
 }
+\examples{
+# one attempt with a 30 minute time limit
+attempt_options(n = 1, time = 30)
+# unlimited attempts, keeping the latest score, with answers shuffled
+attempt_options(n = Inf, score = "latest", answer = c(opt_show(), opt_shuffle()))
+}

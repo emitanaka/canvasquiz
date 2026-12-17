@@ -6,19 +6,25 @@
 \usage{
 answer_essay()
 }
+\value{
+An answer object to give to the \code{answers} argument of \code{\link[=create_question]{create_question()}}.
+}
 \description{
 Answer for an essay question
 }
+\examples{
+answer_essay()
+}
 \seealso{
-Other answer-functions: 
-\code{\link{answer_matching}()},
-\code{\link{answer_mcq}()},
-\code{\link{answer_multiple}()},
-\code{\link{answer_none}()},
-\code{\link{answer_num}()},
-\code{\link{answer_single}()},
-\code{\link{answer_text}()},
-\code{\link{answer_true_false}()},
-\code{\link{answer_upload_file}()}
+Other answer-functions:
+\code{\link[=answer_matching]{answer_matching()}},
+\code{\link[=answer_mcq]{answer_mcq()}},
+\code{\link[=answer_multiple]{answer_multiple()}},
+\code{\link[=answer_none]{answer_none()}},
+\code{\link[=answer_num]{answer_num()}},
+\code{\link[=answer_single]{answer_single()}},
+\code{\link[=answer_text]{answer_text()}},
+\code{\link[=answer_true_false]{answer_true_false()}},
+\code{\link[=answer_upload_file]{answer_upload_file()}}
 }
 \concept{answer-functions}

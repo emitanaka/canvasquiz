@@ -2,7 +2,7 @@
 % Please edit documentation in R/files.R
 \name{list_folder}
 \alias{list_folder}
-\title{List the folder in a course}
+\title{List the folders in a course}
 \usage{
 list_folder(
   course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
@@ -17,7 +17,18 @@ list_folder(
 \item{url}{The canvas url. Defaults to the value of the \code{CANVASQUIZ_URL} environment variable.}
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
+
+\item{tz}{The time zone to show the \code{created_at} and \code{updated_at} times in. Defaults to the
+system's time zone.}
+}
+\value{
+A data frame with one row for each folder.
 }
 \description{
-List the folder in a course
+List the folders in a course
+}
+\examples{
+\dontrun{
+list_folder()
+}
 }

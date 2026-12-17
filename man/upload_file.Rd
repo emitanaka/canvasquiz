@@ -15,7 +15,8 @@ upload_file(
 \arguments{
 \item{file}{The path to the file to upload.}
 
-\item{folder_id}{The ID of the folder to upload the file to.}
+\item{folder_id}{The ID of the folder to upload the file to. If \code{NULL} (default), the most
+recently created folder in the course.}
 
 \item{course_id}{The course id. Defaults to the value of the \code{CANVASQUIZ_COURSE_ID} environment variable.}
 
@@ -23,6 +24,14 @@ upload_file(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+The id of the uploaded file.
+}
 \description{
-Upload a file to a folder
+A file with the same name in the folder is overwritten.
+}
+\examples{
+\dontrun{
+upload_file("figure.png", folder_id = 123)
+}
 }

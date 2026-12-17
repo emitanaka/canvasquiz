@@ -21,8 +21,18 @@ quiz_submissions(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 
-\item{n}{The maximum number of quiz submissions to retrieve.}
+\item{n}{The maximum number of quiz submissions to retrieve. Defaults to the number of
+submissions; see \code{\link[=count_submissions]{count_submissions()}}.}
+}
+\value{
+A data frame with one row for each answer in each submission, or an empty data frame if
+the quiz has no submissions.
 }
 \description{
-Get quiz submissions with question-level answers
+Questions with no correct answer defined, such as essay questions, are left out.
+}
+\examples{
+\dontrun{
+quiz_submissions(quiz_id = 12345)
+}
 }

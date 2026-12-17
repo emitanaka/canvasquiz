@@ -17,6 +17,14 @@ list_pages(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+A data frame with one row for each page.
+}
 \description{
 List pages in a course
+}
+\examples{
+\dontrun{
+list_pages()
+}
 }

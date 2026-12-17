@@ -20,6 +20,14 @@ list_files(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+A data frame with one row for each file.
+}
 \description{
 List files in a folder or course
+}
+\examples{
+\dontrun{
+list_files()
+}
 }

@@ -20,6 +20,17 @@ quiz_statistics(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+A list of two data frames: \code{scores}, the number of submissions (\code{n}) with each \code{score},
+and \code{summary}, with the mean, standard deviation, minimum and maximum score, the mean numbers
+of correct and incorrect answers, the mean duration in seconds, and the number of students
+who submitted (\code{n}).
+}
 \description{
 Get quiz statistics
+}
+\examples{
+\dontrun{
+quiz_statistics(quiz_id = 12345)
+}
 }

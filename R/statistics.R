@@ -1,6 +1,15 @@
 #' Get quiz statistics
+#'
 #' @param quiz_id The ID of the quiz to retrieve statistics for.
 #' @inheritParams quiz_questions
+#' @return A list of two data frames: `scores`, the number of submissions (`n`) with each `score`,
+#'   and `summary`, with the mean, standard deviation, minimum and maximum score, the mean numbers
+#'   of correct and incorrect answers, the mean duration in seconds, and the number of students
+#'   who submitted (`n`).
+#' @examples
+#' \dontrun{
+#' quiz_statistics(quiz_id = 12345)
+#' }
 #' @export
 quiz_statistics <- function(
   quiz_id,
@@ -35,8 +44,14 @@ quiz_statistics <- function(
 }
 
 #' Count the number of quiz submissions
+#'
 #' @param quiz_id The ID of the quiz to count submissions for.
 #' @inheritParams quiz_questions
+#' @return The number of students who submitted the quiz.
+#' @examples
+#' \dontrun{
+#' count_submissions(quiz_id = 12345)
+#' }
 #' @export
 count_submissions <- function(
   quiz_id,
@@ -48,8 +63,18 @@ count_submissions <- function(
 }
 
 #' Get quiz submissions with question-level answers
-#' @param n The maximum number of quiz submissions to retrieve.
+#'
+#' Questions with no correct answer defined, such as essay questions, are left out.
+#'
+#' @param n The maximum number of quiz submissions to retrieve. Defaults to the number of
+#'   submissions; see [count_submissions()].
 #' @inheritParams quiz_statistics
+#' @return A data frame with one row for each answer in each submission, or an empty data frame if
+#'   the quiz has no submissions.
+#' @examples
+#' \dontrun{
+#' quiz_submissions(quiz_id = 12345)
+#' }
 #' @export
 quiz_submissions <- function(
   quiz_id,
@@ -108,8 +133,16 @@ quiz_submissions <- function(
 }
 
 #' Quiz results with user information
+#'
 #' @inheritParams quiz_submissions
 #' @param tz The timezone to use for the started_at and finished_at columns. Defaults to the system timezone.
+#' @return A data frame with one row for each student: their user id, name and SIS user id, when
+#'   they started and finished, the time taken, their score, and a link to their submission. An
+#'   empty data frame if the quiz has no submissions.
+#' @examples
+#' \dontrun{
+#' quiz_results(quiz_id = 12345)
+#' }
 #' @export
 quiz_results <- function(
   quiz_id,
@@ -125,7 +158,7 @@ quiz_results <- function(
   }
   ## Get user submissions
   get_page <- function(page) {
-    quiz_data <- quizzes_url(course_id) |>
+    quiz_data <- quizzes_url(course_id, url, token) |>
       httr2::req_url_path_append(paste0(quiz_id, "/submissions")) |>
       httr2::req_url_query(per_page = 100, page = page) |>
       httr2::req_body_json(list(include = "user")) |>
@@ -162,7 +195,15 @@ quiz_results <- function(
 }
 
 #' Quiz results summary
+#'
+#' Also prints the number of students who submitted.
+#'
 #' @inheritParams quiz_results
+#' @return A data frame with the number (`n`) and proportion (`p`) of submissions with each `score`.
+#' @examples
+#' \dontrun{
+#' quiz_results_summary(quiz_id = 12345)
+#' }
 #' @export
 quiz_results_summary <- function(
   quiz_id,
@@ -173,7 +214,7 @@ quiz_results_summary <- function(
   tz = Sys.timezone()
 ) {
   get_page <- function(page) {
-    quizzes_url(course_id) |>
+    quizzes_url(course_id, url, token) |>
       httr2::req_url_path_append(paste0(quiz_id, "/submissions")) |>
       httr2::req_url_query(per_page = 100, page = page) |>
       httr2::req_perform() |>

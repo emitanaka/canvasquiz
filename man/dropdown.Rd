@@ -2,7 +2,7 @@
 % Please edit documentation in R/answer.R
 \name{dropdown}
 \alias{dropdown}
-\title{Create a dropdown answer for a fill-in-multiple-blanks question}
+\title{Create a dropdown answer for a multiple dropdowns question}
 \usage{
 dropdown(correct, choices, id = NULL)
 }
@@ -11,8 +11,15 @@ dropdown(correct, choices, id = NULL)
 
 \item{choices}{Character vector of answer choices.}
 
-\item{blank_id}{The ID of the blank this dropdown corresponds to.}
+\item{id}{The ID of the blank this dropdown corresponds to. The question text marks where the
+dropdown goes with the ID in square brackets, e.g. \verb{[color1]} for \code{id = "color1"}.}
+}
+\value{
+A list describing one dropdown, to give to \code{\link[=answer_multiple]{answer_multiple()}}.
 }
 \description{
-Create a dropdown answer for a fill-in-multiple-blanks question
+Combine dropdowns into one question with \code{\link[=answer_multiple]{answer_multiple()}}.
+}
+\examples{
+dropdown("red", choices = c("red", "blue", "yellow"), id = "color1")
 }

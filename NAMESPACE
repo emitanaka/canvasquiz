@@ -75,3 +75,7 @@ export(update_question)
 export(upload_file)
 export(upload_tag_file)
 export(upload_tag_img)
+importFrom(rlang,
+  .data,
+  .env
+)

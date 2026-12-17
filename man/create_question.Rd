@@ -48,11 +48,18 @@ create_question(
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
 \value{
-A list representing the quiz question.
+A list representing the quiz question, including its id as \code{question_id}.
 }
 \description{
 This function creates a quiz question directly into Canvas. You can create a variety of question types, including multiple choice, short answer, numerical answer, matching, essay, file upload, and text-only questions.
 }
 \details{
 The question comments is correctly entered, however, Canvas doesn't seem to display them initially. Manually editing the quiz and saving it again seems to fix the issue and then the comments are displayed as expected.
+}
+\examples{
+\dontrun{
+qid <- create_quiz("Quiz 1")
+create_question("What is 2 + 2?", answers = answer_num(4), quiz_id = qid)
+create_question("The Earth is flat.", answers = answer_true_false(FALSE), quiz_id = qid)
+}
 }

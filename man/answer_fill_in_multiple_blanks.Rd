@@ -6,6 +6,19 @@
 \usage{
 answer_fill_in_multiple_blanks(answers, blank_ids)
 }
+\arguments{
+\item{answers}{Character vector of the correct answer for each blank.}
+
+\item{blank_ids}{Character vector of the ID of each blank, in the same order as \code{answers}. The
+question text marks where each blank goes with its ID in square brackets, e.g. \verb{[color1]}.}
+}
+\value{
+An answer object to give to the \code{answers} argument of \code{\link[=create_question]{create_question()}}.
+}
 \description{
-Answer for a fill-in-multiple-blanks question
+\code{\link[=answer_multiple]{answer_multiple()}} with \code{\link[=fill_in_the_blank]{fill_in_the_blank()}} does the same, one blank at a time.
+}
+\examples{
+# use with the question text "Roses are [color1], violets are [color2]."
+answer_fill_in_multiple_blanks(c("red", "blue"), blank_ids = c("color1", "color2"))
 }

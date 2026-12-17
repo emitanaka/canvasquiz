@@ -12,7 +12,7 @@ delete_quiz(
 )
 }
 \arguments{
-\item{quiz_id}{The id of the quiz to retrieve questions from.}
+\item{quiz_id}{The id of the quiz to delete, or a vector of ids to delete several.}
 
 \item{course_id}{The course id. Defaults to the value of the \code{CANVASQUIZ_COURSE_ID} environment variable.}
 
@@ -20,6 +20,14 @@ delete_quiz(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+\code{NULL}, invisibly. Called to delete the quizzes.
+}
 \description{
 Delete a quiz
+}
+\examples{
+\dontrun{
+delete_quiz(12345)
+}
 }

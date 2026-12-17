@@ -29,8 +29,15 @@ list_question_groups(
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
 \value{
-A data frame of quiz questions with their details.
+A data frame of quiz questions with their details. \code{list_question_groups()} gives a
+data frame of the quiz's question groups.
 }
 \description{
 List quiz questions in a course
+}
+\examples{
+\dontrun{
+list_questions(quiz_id = 12345)
+list_question_groups(quiz_id = 12345)
+}
 }

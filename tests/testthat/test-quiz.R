@@ -1,4 +1,5 @@
 test_that("quiz functions work", {
+  skip_unless_live()
   set_canvas_course_id(5174)
   id <- create_quiz("Default")
   create_quiz("One question at a time", one_question_at_a_time = "yes")

@@ -18,12 +18,31 @@ submission_update(
 \arguments{
 \item{submission_id}{The ID of the quiz submission to retrieve details for.}
 
+\item{fudge_points}{Points to add to, or with a negative number take from, the submission's
+total score. \code{NULL} (default) leaves them unchanged.}
+
+\item{question_id}{The id of the question to give a new \code{score} or \code{comment}. \code{NULL} (default)
+changes no question.}
+
+\item{score}{The new score for the question.}
+
+\item{comment}{A comment on the question for the student.}
+
 \item{course_id}{The course id. Defaults to the value of the \code{CANVASQUIZ_COURSE_ID} environment variable.}
 
 \item{url}{The canvas url. Defaults to the value of the \code{CANVASQUIZ_URL} environment variable.}
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+\code{NULL}, invisibly. Called to update the submission.
+}
 \description{
 Update a quiz submission
+}
+\examples{
+\dontrun{
+submission_update(submission_id = 70081, question_id = 238187, score = 2,
+                  comment = "Regraded to 2 points since the answer is correct.")
+}
 }

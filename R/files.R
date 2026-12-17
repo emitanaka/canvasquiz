@@ -1,6 +1,12 @@
 #' List files in a folder or course
+#'
 #' @param folder_id The ID of the folder to list files from. If NULL, lists files in the course.
 #' @inheritParams quiz_questions
+#' @return A data frame with one row for each file.
+#' @examples
+#' \dontrun{
+#' list_files()
+#' }
 #' @export
 list_files <- function(
   folder_id = NULL,
@@ -24,8 +30,16 @@ list_files <- function(
 
 
 
-#' List the folder in a course
+#' List the folders in a course
+#'
 #' @inheritParams quiz_questions
+#' @param tz The time zone to show the `created_at` and `updated_at` times in. Defaults to the
+#'   system's time zone.
+#' @return A data frame with one row for each folder.
+#' @examples
+#' \dontrun{
+#' list_folder()
+#' }
 #' @export
 list_folder <- function(
   course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
@@ -33,7 +47,7 @@ list_folder <- function(
   token = Sys.getenv("CANVASQUIZ_TOKEN"),
   tz = Sys.timezone()
 ) {
-  df <- course_url(course_id) |>
+  df <- course_url(course_id, url, token) |>
     httr2::req_url_path_append("folders/") |>
     httr2::req_perform() |>
     httr2::resp_body_json() |>
@@ -44,9 +58,18 @@ list_folder <- function(
 }
 
 #' Upload a file to a folder
+#'
+#' A file with the same name in the folder is overwritten.
+#'
 #' @param file The path to the file to upload.
-#' @param folder_id The ID of the folder to upload the file to.
+#' @param folder_id The ID of the folder to upload the file to. If `NULL` (default), the most
+#'   recently created folder in the course.
 #' @inheritParams quiz_questions
+#' @return The id of the uploaded file.
+#' @examples
+#' \dontrun{
+#' upload_file("figure.png", folder_id = 123)
+#' }
 #' @export
 upload_file <- function(
   file,

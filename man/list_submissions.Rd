@@ -22,18 +22,28 @@ list_submissions(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 
-\item{n}{The maximum number of quiz submissions to retrieve.}
+\item{n}{The maximum number of quiz submissions to retrieve. Defaults to the number of
+submissions; see \code{\link[=count_submissions]{count_submissions()}}.}
 
 \item{tz}{The timezone to use for the started_at and finished_at columns. Defaults to the system timezone.}
+}
+\value{
+A data frame with one row for each submission. Gives an error if the quiz has no
+submissions.
 }
 \description{
 List quiz submissions
 }
+\examples{
+\dontrun{
+list_submissions(quiz_id = 12345)
+}
+}
 \seealso{
-Other submissions: 
-\code{\link{list_attempted_questions}()},
-\code{\link{submission_info}()},
-\code{\link{submission_overview}()},
-\code{\link{submission_questions}()}
+Other submissions:
+\code{\link[=list_attempted_questions]{list_attempted_questions()}},
+\code{\link[=submission_info]{submission_info()}},
+\code{\link[=submission_overview]{submission_overview()}},
+\code{\link[=submission_questions]{submission_questions()}}
 }
 \concept{submissions}

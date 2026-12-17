@@ -17,6 +17,14 @@ delete_all_quizzes(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+\code{NULL}, invisibly. Called to delete the quizzes.
+}
 \description{
 Use with caution! This function will delete all quizzes in the course after asking for confirmation. It will not delete quiz question banks.
+}
+\examples{
+\dontrun{
+delete_all_quizzes()
+}
 }

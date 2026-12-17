@@ -1,4 +1,5 @@
 test_that("question works", {
+  skip_unless_live()
   id <- create_quiz("Quiz for questions")
   create_question(
     title = "Title",

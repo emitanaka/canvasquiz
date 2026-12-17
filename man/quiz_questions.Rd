@@ -21,8 +21,13 @@ quiz_questions(
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
 \value{
-A list of quiz questions.
+A list with one element for each question in the quiz, as returned by the 'Canvas' API.
 }
 \description{
 Get quiz questions
+}
+\examples{
+\dontrun{
+quiz_questions(quiz_id = 12345)
+}
 }

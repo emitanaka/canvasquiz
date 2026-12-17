@@ -4,15 +4,24 @@
 \alias{last-ids}
 \alias{last_quiz_id}
 \alias{last_question_id}
-\title{Get the ID of the most recently created quiz in a course}
+\title{Get the ID of the most recently created quiz or question}
 \usage{
 last_quiz_id()
 
 last_question_id()
 }
 \value{
-The ID of the most recently created quiz in the specified course.
+The id, or \code{NA} if there isn't one.
 }
 \description{
-Get the ID of the most recently created quiz in a course
+\code{last_quiz_id()} gives the id of the quiz most recently created with \code{\link[=create_quiz]{create_quiz()}} in this R
+session. If there isn't one, it asks 'Canvas' for the newest quiz in the course.
+\code{last_question_id()} gives the id of the question most recently created with
+\code{\link[=create_question]{create_question()}} in this R session.
+}
+\examples{
+\dontrun{
+last_quiz_id()
+last_question_id()
+}
 }

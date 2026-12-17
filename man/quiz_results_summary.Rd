@@ -22,10 +22,19 @@ quiz_results_summary(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 
-\item{n}{The maximum number of quiz submissions to retrieve.}
+\item{n}{The maximum number of quiz submissions to retrieve. Defaults to the number of
+submissions; see \code{\link[=count_submissions]{count_submissions()}}.}
 
 \item{tz}{The timezone to use for the started_at and finished_at columns. Defaults to the system timezone.}
 }
+\value{
+A data frame with the number (\code{n}) and proportion (\code{p}) of submissions with each \code{score}.
+}
 \description{
-Quiz results summary
+Also prints the number of students who submitted.
+}
+\examples{
+\dontrun{
+quiz_results_summary(quiz_id = 12345)
+}
 }

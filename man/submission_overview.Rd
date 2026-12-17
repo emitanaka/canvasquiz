@@ -26,11 +26,16 @@ A data frame with the name of the user, quiz title, score, attempt number, quiz 
 \description{
 Get quiz submission overview
 }
+\examples{
+\dontrun{
+submission_overview(submission_id = 70081)
+}
+}
 \seealso{
-Other submissions: 
-\code{\link{list_attempted_questions}()},
-\code{\link{list_submissions}()},
-\code{\link{submission_info}()},
-\code{\link{submission_questions}()}
+Other submissions:
+\code{\link[=list_attempted_questions]{list_attempted_questions()}},
+\code{\link[=list_submissions]{list_submissions()}},
+\code{\link[=submission_info]{submission_info()}},
+\code{\link[=submission_questions]{submission_questions()}}
 }
 \concept{submissions}

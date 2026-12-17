@@ -1,8 +1,16 @@
 
 #' List attempted questions for a quiz
-#' 
+#'
+#' @param quiz_id The id of the quiz.
 #' @inheritParams submission_info
 #' @family submissions
+#' @return A data frame with one row for each question that was attempted: its id, quiz id,
+#'   position, name, type and text, the ids of the submissions that attempted it (a list column,
+#'   `submission_id`), and their number (`n`).
+#' @examples
+#' \dontrun{
+#' list_attempted_questions(quiz_id = 12345)
+#' }
 #' @export
 list_attempted_questions <- function(quiz_id, 
                                      course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"), 
@@ -26,7 +34,17 @@ list_attempted_questions <- function(quiz_id,
 #' 
 #' @inheritParams submission_update
 #' @param question_id The ID of the question to regrade.
+#' @param quiz_id The ID of the quiz the question is in.
 #' @param answer The answer to regrade. Can be numeric or character or one of the answer functions. 
+#' @return The ids of the submissions that were updated, invisibly.
+#' @examples
+#' \dontrun{
+#' regrade_question(question_id = 238187,
+#'                  quiz_id = 23542,
+#'                  answer = answer_num(7, tol = 0.01),
+#'                  score = 2,
+#'                  comment = "Regraded to 2 points since the answer is correct.")
+#' }
 #' @export
 regrade_question <- function(question_id, 
                              quiz_id, 
@@ -39,7 +57,7 @@ regrade_question <- function(question_id,
                              token = Sys.getenv("CANVASQUIZ_TOKEN")) {
   
   n <- count_submissions(quiz_id, course_id, url, token)
-  subs <- quiz_submissions(quiz_id, n = max(c(1, n))) |> 
+  subs <- quiz_submissions(quiz_id, course_id, url, token, n = max(c(1, n))) |> 
     dplyr::filter(.data$question_id == .env$question_id)
   if(is.numeric(answer)) {
     subs <- subs |> 
@@ -95,6 +113,7 @@ regrade_question <- function(question_id,
                       url = url, 
                       token = token)
   }
+  invisible(sub_ids)
 }
 
 
@@ -138,7 +157,7 @@ list_scores <- function(course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
                         token = Sys.getenv("CANVASQUIZ_TOKEN"),
                         n = 121) {
   get_page <- function(page) {
-    resp <- course_url() |> 
+    resp <- course_url(course_id, url, token) |> 
       httr2::req_url_path_append("users") |> 
       httr2::req_method("GET") |>  
       httr2::req_url_query(per_page = 100, page = page) |>

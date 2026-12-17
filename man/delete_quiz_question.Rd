@@ -23,6 +23,14 @@ delete_quiz_question(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+\code{NULL}, invisibly. Called to delete the question.
+}
 \description{
 Delete a quiz question
+}
+\examples{
+\dontrun{
+delete_quiz_question(quiz_id = 12345, question_id = 67890)
+}
 }

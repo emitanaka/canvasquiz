@@ -9,6 +9,12 @@ md(text)
 \arguments{
 \item{text}{A character string containing Markdown text.}
 }
+\value{
+A character string of HTML.
+}
 \description{
-Convert Markdown to HTML
+Use it to write question text in Markdown.
+}
+\examples{
+md("Describe **your _answer_**.")
 }

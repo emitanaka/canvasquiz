@@ -21,7 +21,9 @@ update_question(
 )
 }
 \arguments{
-\item{quiz_id}{The id of the quiz to add the question to.}
+\item{question_id}{The id of the question to update.}
+
+\item{quiz_id}{The id of the quiz the question is in.}
 
 \item{text}{Character. The text of the question.}
 
@@ -45,6 +47,14 @@ update_question(
 
 \item{token}{The canvas token. Defaults to the value of the \code{CANVASQUIZ_TOKEN} environment variable.}
 }
+\value{
+\code{NULL}, invisibly. Called to update the question.
+}
 \description{
-Update a quiz question
+Arguments left as \code{NULL} keep their current value.
+}
+\examples{
+\dontrun{
+update_question(question_id = 67890, quiz_id = 12345, points = 2)
+}
 }
