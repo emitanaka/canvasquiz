@@ -7,8 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Quiz For Canvas Learning Management System • canvasquiz</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;display=swap" rel="stylesheet">
+<link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Quiz For Canvas Learning Management System">
 <meta name="description" content="Create, manipulate and get classic quizzes directly via Canvas learning management system's API.">
@@ -18,7 +21,7 @@
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-dark" data-bs-theme="dark" aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="index.html">canvasquiz</a>
 
@@ -214,10 +217,44 @@
 </div>
 </div>
 <div class="section level3">
+<h3 id="question-groups">Question groups<a class="anchor" aria-label="anchor" href="#question-groups"></a>
+</h3>
+<p>A question group holds several questions, and Canvas gives each student <code>n</code> of them, picked at random, so different students can get different questions. Create the group with <code><a href="reference/create_question_group.html">create_question_group()</a></code>, then add questions to it by giving its id as <code>quiz_group_id</code> in <code><a href="reference/create_question.html">create_question()</a></code>:</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">gid</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/create_question_group.html">create_question_group</a></span><span class="op">(</span><span class="st">"Addition"</span>, n <span class="op">=</span> <span class="fl">1</span>, points <span class="op">=</span> <span class="fl">2</span>, quiz_id <span class="op">=</span> <span class="va">qid</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/create_question.html">create_question</a></span><span class="op">(</span><span class="st">"What is 2 + 2?"</span>,</span>
+<span>                answers <span class="op">=</span> <span class="fu"><a href="reference/answer_num.html">answer_num</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span>,</span>
+<span>                quiz_id <span class="op">=</span> <span class="va">qid</span>,</span>
+<span>                quiz_group_id <span class="op">=</span> <span class="va">gid</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/create_question.html">create_question</a></span><span class="op">(</span><span class="st">"What is 3 + 5?"</span>,</span>
+<span>                answers <span class="op">=</span> <span class="fu"><a href="reference/answer_num.html">answer_num</a></span><span class="op">(</span><span class="fl">8</span><span class="op">)</span>,</span>
+<span>                quiz_id <span class="op">=</span> <span class="va">qid</span>,</span>
+<span>                quiz_group_id <span class="op">=</span> <span class="va">gid</span><span class="op">)</span></span></code></pre></div>
+<p>Each student gets one of the two questions, worth 2 points. The group’s <code>points</code> applies to every question picked from it, whatever the question’s own <code>points</code>. Students don’t see the group’s title.</p>
+<p>To see the groups in a quiz:</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/list_questions.html">list_question_groups</a></span><span class="op">(</span>quiz_id <span class="op">=</span> <span class="va">qid</span><span class="op">)</span></span></code></pre></div>
+<p>Canvas adds each new question or group after everything already in the quiz. To change the order, use <code><a href="reference/reorder_quiz.html">reorder_quiz()</a></code>; see <code><a href="reference/reorder_quiz.html">?reorder_quiz</a></code> for an example.</p>
+<div class="section level4">
+<h4 id="questions-from-a-question-bank">Questions from a question bank<a class="anchor" aria-label="anchor" href="#questions-from-a-question-bank"></a>
+</h4>
+<p>To have Canvas pick the questions from one of the course’s question banks instead, use <code><a href="reference/add_question_from_bank.html">add_question_from_bank()</a></code>. The bank’s id is the number at the end of its URL in Canvas: for example, <code>678</code> in <code>https://canvas.anu.edu.au/courses/12345/question_banks/678</code>.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/add_question_from_bank.html">add_question_from_bank</a></span><span class="op">(</span>quiz_id <span class="op">=</span> <span class="va">qid</span>,</span>
+<span>                       bank_id <span class="op">=</span> <span class="fl">678</span>,</span>
+<span>                       title <span class="op">=</span> <span class="st">"Questions from the bank"</span>,</span>
+<span>                       n <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>                       points <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p>Each student gets 2 questions picked at random from the bank, each worth 1 point.</p>
+</div>
+</div>
+<div class="section level3">
 <h3 id="writing-quiz-with-mathematics">Writing quiz with mathematics<a class="anchor" aria-label="anchor" href="#writing-quiz-with-mathematics"></a>
 </h3>
 <p>Writing LaTeX in Canvas quizzes via the API involves inserting LaTeX code within specific delimiters—\ and \ for inline, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex"> and </annotation></semantics></math> for display mode—directly into the HTML content fields of quiz questions. Canvas automatically renders this LaTeX via KaTeX, which supports standard mathematical notation.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/create_question.html">create_question</a></span><span class="op">(</span><span class="st">"What is the value of \\(\\pi\\) to two decimal places?"</span>,</span>
 <span>                answers <span class="op">=</span> <span class="fu"><a href="reference/answer_num.html">answer_num_precision</a></span><span class="op">(</span><span class="fl">3.14</span>, precision <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
 <span>                quiz_id <span class="op">=</span> <span class="va">qid</span><span class="op">)</span></span></code></pre></div>
@@ -226,13 +263,13 @@
 <h3 id="retrieving-quiz-data">Retrieving quiz data<a class="anchor" aria-label="anchor" href="#retrieving-quiz-data"></a>
 </h3>
 <p>Quiz statistics:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/quiz_statistics.html">quiz_statistics</a></span><span class="op">(</span>quiz_id <span class="op">=</span> <span class="va">qid</span><span class="op">)</span></span></code></pre></div>
 <p>Quiz results with user information:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/quiz_results.html">quiz_results</a></span><span class="op">(</span>quiz_id <span class="op">=</span> <span class="va">qid</span><span class="op">)</span></span></code></pre></div>
 <p>Question-level statistics:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/quiz_submissions.html">quiz_submissions</a></span><span class="op">(</span>quiz_id <span class="op">=</span> <span class="va">qid</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
@@ -264,7 +301,8 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Emi Tanaka <br><small class="roles"> Author, maintainer, copyright holder </small> <a href="https://orcid.org/0000-0002-1455-259X" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>
+<a href="https://emitanaka.org" class="external-link">Emi Tanaka</a> <br><small class="roles"> Author, maintainer, copyright holder </small> <a href="https://orcid.org/0000-0002-1455-259X" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 </ul>
 </div>
 
@@ -275,11 +313,11 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Emi Tanaka.</p>
+  <p>Developed by <a href="https://emitanaka.org" class="external-link">Emi Tanaka</a>.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

@@ -2,8 +2,8 @@
 
 ## Authors
 
-- **Emi Tanaka**. Author, maintainer, copyright holder.
-  [](https://orcid.org/0000-0002-1455-259X)
+- **[Emi Tanaka](https://emitanaka.org)**. Author, maintainer, copyright
+  holder. [](https://orcid.org/0000-0002-1455-259X)
 
 ## Citation
 

@@ -24,6 +24,7 @@
 <url><loc>http://emitanaka.org/canvasquiz/reference/canvas.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/count_submissions.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/create_question.html</loc></url>
+<url><loc>http://emitanaka.org/canvasquiz/reference/create_question_group.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/create_quiz.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/delete_all_quizzes.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/delete_quiz.html</loc></url>
@@ -46,6 +47,7 @@
 <url><loc>http://emitanaka.org/canvasquiz/reference/quiz_statistics.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/quiz_submissions.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/regrade_question.html</loc></url>
+<url><loc>http://emitanaka.org/canvasquiz/reference/reorder_quiz.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/submission_info.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/submission_overview.html</loc></url>
 <url><loc>http://emitanaka.org/canvasquiz/reference/submission_questions.html</loc></url>

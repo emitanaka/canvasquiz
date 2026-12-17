@@ -1,6 +1,7 @@
 # Setup Canvas API environment variables
 
 ``` r
+
 library(canvasquiz)
 ```
 
@@ -23,6 +24,7 @@ is a hidden file in your home directory. You can edit this file using
 the `usethis` package:
 
 ``` r
+
 usethis::edit_r_environ()
 ```
 
@@ -43,6 +45,7 @@ session using the
 [`Sys.setenv()`](https://rdrr.io/r/base/Sys.setenv.html) function:
 
 ``` r
+
 Sys.setenv(CANVASQUIZ_URL = "https://canvas.instructure.com")
 Sys.setenv(CANVASQUIZ_TOKEN = "your_canvas_api_token")
 Sys.setenv(CANVASQUIZ_COURSE_ID = "your_course_id")
@@ -52,6 +55,7 @@ Or even more conveniently, you can use the following functions from the
 `canvasquiz` package:
 
 ``` r
+
 set_canvas_course_id("your_course_id")
 set_canvas_token("your_canvas_api_token")
 set_canvas_url("https://canvas.instructure.com")

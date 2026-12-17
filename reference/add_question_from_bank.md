@@ -1,6 +1,12 @@
 # Add questions from a question bank to a quiz
 
-Add questions from a question bank to a quiz
+Adds a question group to the quiz that Canvas fills from a question
+bank: each student gets `n` questions from the bank, picked at random.
+As with
+[`create_question_group()`](http://emitanaka.org/canvasquiz/reference/create_question_group.md),
+Canvas adds the group after the quiz's other questions and groups; use
+[`reorder_quiz()`](http://emitanaka.org/canvasquiz/reference/reorder_quiz.md)
+to change the order.
 
 ## Usage
 
@@ -29,19 +35,18 @@ add_question_from_bank(
 
 - title:
 
-  (Optional) The title of the quiz group to create for these questions.
-  If `NULL` (default), no quiz group will be created and questions will
-  be added to the quiz without a group.
+  The name of the group. Students don't see it. If `NULL` (default), the
+  group is created without a name.
 
 - n:
 
-  The number of questions to randomly select from the question bank.
-  Defaults to `1`.
+  The number of questions each student gets from the bank. Defaults to
+  `1`.
 
 - points:
 
-  The number of points each question added from the bank should be
-  worth. Defaults to `1`.
+  The number of points each question picked from the bank is worth.
+  Defaults to `1`.
 
 - course_id:
 
@@ -60,4 +65,13 @@ add_question_from_bank(
 
 ## Value
 
-The API response from adding the questions.
+The id of the new group, invisibly.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+qid <- create_quiz("Arithmetic")
+add_question_from_bank(qid, bank_id = 678, title = "From the bank", n = 2)
+} # }
+```

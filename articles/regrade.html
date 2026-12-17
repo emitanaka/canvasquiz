@@ -7,8 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Regrading quiz submissions • canvasquiz</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="../deps/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;display=swap" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Regrading quiz submissions">
 </head>
@@ -16,7 +19,7 @@
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top bg-dark" data-bs-theme="dark" aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">canvasquiz</a>
 
@@ -101,20 +104,32 @@ then the quiz ID is <code>456</code>. You can also use the
 IDs.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/list_quizzes.html">list_quizzes</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 45</span></span></span>
-<span><span class="co">#&gt;      id title              html_url  mobile_url description quiz_type time_limit</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> <span style="text-decoration: underline;">23</span>542 Quiz 1             https://… https://c… <span style="color: #949494;">"</span>&lt;p&gt;This a… assignme…         30</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> <span style="text-decoration: underline;">23</span>541 Quiz for questions https://… https://c… <span style="color: #949494;">""</span>          practice…         <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> <span style="text-decoration: underline;">23</span>543 Quiz for questions https://… https://c…  <span style="color: #BB0000;">NA</span>         practice…         <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> <span style="text-decoration: underline;">23</span>597 TEST               https://… https://c…  <span style="color: #BB0000;">NA</span>         practice…         <span style="color: #BB0000;">NA</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 38 more variables: timer_autosubmit_disabled &lt;lgl&gt;, shuffle_answers &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   show_correct_answers &lt;lgl&gt;, scoring_policy &lt;chr&gt;, allowed_attempts &lt;int&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   one_question_at_a_time &lt;lgl&gt;, question_count &lt;int&gt;, points_possible &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   cant_go_back &lt;lgl&gt;, published &lt;lgl&gt;, unpublishable &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   locked_for_user &lt;lgl&gt;, lock_info &lt;list&gt;, lock_explanation &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   all_dates &lt;list&gt;, can_unpublish &lt;lgl&gt;, can_update &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   require_lockdown_browser &lt;lgl&gt;, …</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 16 × 48</span></span></span>
+<span><span class="co">#&gt;       id title              html_url mobile_url quiz_type timer_autosubmit_dis…¹</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> <span style="text-decoration: underline;">29</span>977 All questions at … https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> <span style="text-decoration: underline;">29</span>978 All questions at … https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> <span style="text-decoration: underline;">29</span>987 Assignment         https:/… https://c… assignme… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> <span style="text-decoration: underline;">29</span>988 Described quiz     https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> <span style="text-decoration: underline;">29</span>976 One question at a… https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> <span style="text-decoration: underline;">29</span>985 Published quiz     https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> <span style="text-decoration: underline;">23</span>542 Quiz 1             https:/… https://c… assignme… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> <span style="text-decoration: underline;">23</span>541 Quiz for questions https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> <span style="text-decoration: underline;">23</span>543 Quiz for questions https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> <span style="text-decoration: underline;">29</span>984 Quiz that hide an… https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> <span style="text-decoration: underline;">29</span>983 Quiz that show an… https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> <span style="text-decoration: underline;">29</span>979 Quiz with attempts https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> <span style="text-decoration: underline;">29</span>981 Quiz with due date https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> <span style="text-decoration: underline;">29</span>982 Quiz with due dat… https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> <span style="text-decoration: underline;">29</span>980 Quiz with time li… https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> <span style="text-decoration: underline;">23</span>597 TEST               https:/… https://c… practice… FALSE                 </span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated name: ¹​timer_autosubmit_disabled</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 42 more variables: shuffle_answers &lt;lgl&gt;, show_correct_answers &lt;lgl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   scoring_policy &lt;chr&gt;, allowed_attempts &lt;int&gt;, one_question_at_a_time &lt;lgl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   question_count &lt;int&gt;, points_possible &lt;dbl&gt;, cant_go_back &lt;lgl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   published &lt;lgl&gt;, unpublishable &lt;lgl&gt;, locked_for_user &lt;lgl&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   lock_info &lt;list&gt;, lock_explanation &lt;chr&gt;, all_dates &lt;list&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;">#   can_unpublish &lt;lgl&gt;, can_update &lt;lgl&gt;, require_lockdown_browser &lt;lgl&gt;, …</span></span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="step-2-get-the-question-id-for-the-question-you-want-to-regrade">Step 2: Get the question ID for the question you want to
@@ -172,11 +187,11 @@ specified answer.</p>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Emi Tanaka.</p>
+  <p>Developed by <a href="https://emitanaka.org" class="external-link">Emi Tanaka</a>.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

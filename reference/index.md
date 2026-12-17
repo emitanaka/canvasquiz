@@ -45,6 +45,8 @@
   : Count the number of quiz submissions
 - [`create_question()`](http://emitanaka.org/canvasquiz/reference/create_question.md)
   : Create a Quiz Question
+- [`create_question_group()`](http://emitanaka.org/canvasquiz/reference/create_question_group.md)
+  : Create a question group in a quiz
 - [`create_quiz()`](http://emitanaka.org/canvasquiz/reference/create_quiz.md)
   : Create a Quiz
 - [`delete_all_quizzes()`](http://emitanaka.org/canvasquiz/reference/delete_all_quizzes.md)
@@ -90,6 +92,8 @@
   : Get quiz submissions with question-level answers
 - [`regrade_question()`](http://emitanaka.org/canvasquiz/reference/regrade_question.md)
   : Regrade quiz submissions based on answer
+- [`reorder_quiz()`](http://emitanaka.org/canvasquiz/reference/reorder_quiz.md)
+  : Reorder the questions and groups in a quiz
 - [`submission_info()`](http://emitanaka.org/canvasquiz/reference/submission_info.md)
   : Get quiz submission details
 - [`submission_overview()`](http://emitanaka.org/canvasquiz/reference/submission_overview.md)

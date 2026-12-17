@@ -11,7 +11,7 @@ tag_img(
   file_id,
   width = "100%",
   class = "",
-  course_id = Sys.getenv("CANVAS_COURSE_ID")
+  course_id = Sys.getenv("CANVASQUIZ_COURSE_ID")
 )
 
 upload_tag_img(
@@ -19,9 +19,9 @@ upload_tag_img(
   width = "100%",
   class = "",
   folder_id = NULL,
-  course_id = Sys.getenv("CANVAS_COURSE_ID"),
-  url = Sys.getenv("CANVAS_URL"),
-  token = Sys.getenv("CANVAS_TOKEN")
+  course_id = Sys.getenv("CANVASQUIZ_COURSE_ID"),
+  url = Sys.getenv("CANVASQUIZ_URL"),
+  token = Sys.getenv("CANVASQUIZ_TOKEN")
 )
 ```
 
@@ -42,7 +42,7 @@ upload_tag_img(
 - course_id:
 
   The ID of the Canvas course where the file is stored (default is taken
-  from the environment variable `CANVAS_COURSE_ID`).
+  from the environment variable `CANVASQUIZ_COURSE_ID`).
 
 ## Value
 
