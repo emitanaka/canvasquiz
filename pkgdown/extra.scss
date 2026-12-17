@@ -1,0 +1,364 @@
+// Site styles matched to emitanaka.org (emitanaka-website/assets/theme.scss).
+// Colours, fonts and shapes are bslib variables in _pkgdown.yml; this file
+// adds the rules. pkgdown compiles it after Bootstrap and its own styles, so
+// every Bootstrap variable and mixin is available here.
+
+$primary-soft:    mix($primary, $white, 8%);
+// readable teal for links and highlights on the dark navbar and footer
+$primary-on-dark: mix($white, $primary, 60%);
+$hero-amber: #F2B544;
+
+$shadow-lg: 0 14px 28px -12px rgba($gray-900, .18), 0 2px 6px rgba($gray-900, .05);
+
+$sans-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$display-stack: "Bricolage Grotesque", $sans-stack;
+$mono-stack: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+// Code block colours from emitanaka.org (assets/syntax-highlight.css)
+$code-block-bg: #181818;
+$code-block-fg: #eaeaea;
+
+// Base ======================================================================
+
+// bslib sets only the family names; add the fallbacks emitanaka.org uses
+:root {
+  --bs-body-font-family: #{inspect($sans-stack)};
+  --bs-font-sans-serif: #{inspect($sans-stack)};
+  --bs-font-monospace: #{inspect($mono-stack)};
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-color: rgba($primary, .35);
+  transition: color .15s ease, text-decoration-color .15s ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+// Headings, styled like the body of an emitanaka.org blog post ==============
+
+h1, h2, h3, h4 {
+  font-family: $display-stack;
+}
+
+h1, .h1 {
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+
+main {
+  h2 {
+    margin-top: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: $gray-900;
+
+    // short amber bar under each section heading
+    &::after {
+      content: "";
+      display: block;
+      width: 2.75rem;
+      height: 4px;
+      margin-top: .45rem;
+      border-radius: 999px;
+      background: $hero-amber;
+    }
+  }
+
+  h3 {
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: $primary;
+  }
+
+  h4 {
+    letter-spacing: -.01em;
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: #FFFDF7;
+    border-left: 5px solid $hero-amber;
+    border-radius: 0 $border-radius-lg $border-radius-lg 0;
+    color: $gray-700;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  img {
+    border-radius: $border-radius;
+  }
+}
+
+// Navbar: dark and translucent, as on emitanaka.org =========================
+
+.navbar {
+  background-color: rgba($gray-900, .94) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid rgba($white, .06);
+
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: $white;
+  }
+
+  // package version, as a small pill
+  .nav-text {
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    background-color: rgba($white, .08);
+    font-size: .75rem;
+  }
+
+  .navbar-nav .nav-link {
+    font-weight: 500;
+    font-size: .95rem;
+    padding-left: .7rem;
+    padding-right: .7rem;
+    transition: color .15s ease, background-color .15s ease;
+
+    &:hover {
+      color: $white;
+      background-color: rgba($white, .08);
+    }
+  }
+
+  .nav-item.active > .nav-link {
+    color: $primary-on-dark;
+    background-color: rgba($primary-on-dark, .14);
+  }
+
+  .dropdown-menu {
+    --bs-dropdown-bg: #{$gray-900};
+    --bs-dropdown-border-color: #{rgba($white, .1)};
+    --bs-dropdown-link-color: #{$gray-300};
+    --bs-dropdown-link-hover-color: #{$white};
+    --bs-dropdown-link-hover-bg: #{rgba($primary-on-dark, .14)};
+    --bs-dropdown-link-active-color: #{$white};
+    --bs-dropdown-link-active-bg: #{$primary};
+    --bs-dropdown-header-color: #{$gray-400};
+    box-shadow: $shadow-lg;
+  }
+
+  .form-control {
+    color: $white;
+    background-color: rgba($white, .08);
+    border-color: rgba($white, .12);
+
+    &::placeholder {
+      color: $gray-400;
+    }
+
+    &:focus {
+      background-color: rgba($white, .12);
+      border-color: $primary-on-dark;
+      box-shadow: 0 0 0 3px rgba($primary-on-dark, .25);
+    }
+  }
+
+  .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba($primary-on-dark, .35);
+  }
+}
+
+// Page title: the dotted "graph paper" hero with a highlighter stroke =======
+
+.page-header,
+.template-home .page-header {
+  min-height: 0;
+  margin: 1.5rem 0 1.75rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid rgba($primary, .12);
+  border-radius: $border-radius-lg;
+  background-color: mix($primary, $white, 5%);
+  background-image: radial-gradient(rgba($primary, .16) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+
+  h1 {
+    // inline, so the highlight follows the words (one stroke per line)
+    display: inline;
+    margin: 0 -.1em;
+    padding: 0 .1em;
+    font-size: #{"clamp(1.9rem, 1.5rem + 1.6vw, 2.6rem)"};
+    line-height: 1.25;
+    color: $gray-900;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M4 7 Q 1 8 1.5 13 Q 2 19 6 18.5 L 95 15 Q 99 14.5 99 9.5 Q 98.5 3.5 94 3.5 Z' fill='%23FFDD3C' fill-opacity='.8'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left bottom .04em;
+    background-size: 100% .55em;
+    animation: page-title-highlight .7s cubic-bezier(.2, .7, .3, 1) .3s both;
+  }
+
+  small.dont-index {
+    display: block;
+    margin-top: .75rem;
+    font-size: .875rem;
+    color: $gray-600;
+  }
+}
+
+@keyframes page-title-highlight {
+  from { background-size: 0% .55em; }
+}
+
+// Sidebar and table of contents =============================================
+
+// small uppercase labels, like the category titles on emitanaka.org
+aside h2,
+#toc h2 {
+  margin-top: 1.5rem;
+  font-family: $sans-stack;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: $gray-600;
+}
+
+#toc > .nav a.nav-link {
+  color: $gray-700;
+  transition: background-color .15s ease;
+
+  &:hover,
+  &:focus {
+    color: $gray-900;
+    background-color: $gray-100;
+  }
+
+  &.active {
+    color: $primary;
+    font-weight: 600;
+    background-color: $primary-soft;
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .row > aside {
+    background-color: $gray-100;
+    border: 1px solid $gray-200;
+    border-radius: $border-radius-lg;
+  }
+}
+
+// Code ======================================================================
+
+// inline code
+// JetBrains Mono would otherwise draw `<-` as an arrow and join `::`, which
+// misleads readers about what to type
+code,
+pre {
+  font-variant-ligatures: none;
+}
+
+:not(pre) > code {
+  padding: .1em .3em;
+  border-radius: $border-radius-sm;
+  background-color: rgba($gray-200, .65);
+}
+
+// code blocks: dark, with the emitanaka.org token colours. Where the website's
+// colours are too dark to read on this background (variables, operators,
+// keywords), lighter shades from the same palette are used.
+pre {
+  color: $code-block-fg;
+  background-color: $code-block-bg;
+  border: 0;
+  border-radius: $border-radius;
+}
+
+pre code {
+  color: $code-block-fg;
+
+  span.fu { color: #c397d8; }
+  span.st,
+  span.ss,
+  span.vs,
+  span.ch { color: #b9ca4a; }
+  span.at,
+  span.kw,
+  span.cf,
+  span.ot { color: #7aa6da; }
+  span.dv,
+  span.fl,
+  span.bn,
+  span.cn { color: #e78c45; }
+  span.sc { color: #70c0b1; }
+  span.op { color: #a6adae; }
+  span.va { color: $code-block-fg; }
+  span.co,
+  span.do,
+  span.cv { color: #969896; font-style: italic; }
+  span.er,
+  span.al { color: #d54e53; }
+
+  // printed output from examples reads as plain text, not as comments
+  span.r-out { color: #c5cbcc; font-style: normal; }
+}
+
+pre a:any-link {
+  text-decoration-color: rgba($code-block-fg, .35);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+// Footer: full-width and dark, as on emitanaka.org ==========================
+
+footer {
+  margin: 3rem 0 0;
+  padding-block: 2rem;
+  border-top: 0;
+  font-size: .875rem;
+  line-height: 1.7;
+  color: $gray-400;
+  // footer sits inside .container; paint its background edge to edge
+  // (border-image outset widens the paint without widening the page)
+  background: transparent;
+  border-image-source: linear-gradient($gray-900, $gray-900);
+  border-image-slice: 0 fill;
+  border-image-width: 0;
+  border-image-outset: 0 100vmax;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  a {
+    color: $primary-on-dark;
+    text-decoration-color: rgba($primary-on-dark, .4);
+
+    &:hover {
+      color: $white;
+    }
+  }
+}
+
+// Motion ====================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header h1 {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
