@@ -207,6 +207,60 @@ create_question("Upload a file with your answer.",
                 quiz_id = qid)
 ```
 
+### Question groups
+
+A question group holds several questions, and Canvas gives each student
+`n` of them, picked at random, so different students can get different
+questions. Create the group with `create_question_group()`, then add
+questions to it by giving its id as `quiz_group_id` in
+`create_question()`:
+
+``` r
+gid <- create_question_group("Addition", n = 1, points = 2, quiz_id = qid)
+
+create_question("What is 2 + 2?",
+                answers = answer_num(4),
+                quiz_id = qid,
+                quiz_group_id = gid)
+
+create_question("What is 3 + 5?",
+                answers = answer_num(8),
+                quiz_id = qid,
+                quiz_group_id = gid)
+```
+
+Each student gets one of the two questions, worth 2 points. The group’s
+`points` applies to every question picked from it, whatever the
+question’s own `points`. Students don’t see the group’s title.
+
+To see the groups in a quiz:
+
+``` r
+list_question_groups(quiz_id = qid)
+```
+
+Canvas adds each new question or group after everything already in the
+quiz. To change the order, use `reorder_quiz()`; see `?reorder_quiz` for
+an example.
+
+#### Questions from a question bank
+
+To have Canvas pick the questions from one of the course’s question
+banks instead, use `add_question_from_bank()`. The bank’s id is the
+number at the end of its URL in Canvas: for example, `678` in
+`https://canvas.anu.edu.au/courses/12345/question_banks/678`.
+
+``` r
+add_question_from_bank(quiz_id = qid,
+                       bank_id = 678,
+                       title = "Questions from the bank",
+                       n = 2,
+                       points = 1)
+```
+
+Each student gets 2 questions picked at random from the bank, each worth
+1 point.
+
 ### Writing quiz with mathematics
 
 Writing LaTeX in Canvas quizzes via the API involves inserting LaTeX
